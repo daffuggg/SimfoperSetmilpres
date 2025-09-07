@@ -1,0 +1,64 @@
+<!-- Enhanced Professional Header Template for User Pages -->
+<!-- Copy this HTML structure to all user pages -->
+
+<header class="header">
+    <div class="header-container">
+        <!-- Left Section: Logo & System Info -->
+        <div class="logo-section">
+            <div class="logo">
+                <img src="../../assets/images/logo-tni-polri.png" 
+                     alt="Logo TNI-POLRI" 
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <i class="fas fa-shield-alt" style="display: none;"></i>
+            </div>
+            <div class="system-info">
+                <h1 class="header-title">User Dashboard</h1>
+                <p class="system-subtitle">Sistem Personel TNI-POLRI</p>
+            </div>
+        </div>
+
+        <!-- Center Section: Navigation -->
+        <div class="header-nav">
+            <div class="nav-breadcrumb">
+                <a href="dashboard.php">
+                    <i class="fas fa-home"></i>
+                    Dashboard
+                </a>
+                <span>></span>
+                <span>Current Page</span>
+            </div>
+        </div>
+
+        <!-- Right Section: User Profile Area -->
+        <div class="user-profile-section">
+            <div class="user-avatar" id="userAvatar">U</div>
+            
+            <div class="user-details">
+                <div class="user-name" id="userName">Loading...</div>
+                <div class="user-role">
+                    <div class="user-badge">
+                        <i class="fas fa-user"></i>
+                        <span>User</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="user-actions">
+                <a href="#" class="action-btn" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </a>
+                <a href="../../auth/logout.php" class="action-btn logout-btn" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Keluar</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Notes for different pages:
+1. dashboard.php: Change header-title to "User Dashboard", breadcrumb to just "Dashboard"
+2. profile.php: Change header-title to "Data Pribadi", breadcrumb to "Dashboard > Profile"  
+3. search.php: Change header-title to "Cari Personel", breadcrumb to "Dashboard > Search"
+4. document.php: Change header-title to "Dokumen", breadcrumb to "Dashboard > Documents"
+-->

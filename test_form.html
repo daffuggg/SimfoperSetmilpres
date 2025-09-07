@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Form Population</title>
+</head>
+<body>
+    <h1>Test Form Population dengan Data Approved</h1>
+    
+    <div id="log" style="background: #f0f0f0; padding: 20px; margin: 20px 0; border-radius: 5px;">
+        <h3>Console Log:</h3>
+        <div id="logContent"></div>
+    </div>
+    
+    <h2>Data dari API:</h2>
+    <pre id="apiData" style="background: #e8f5e8; padding: 20px; border-radius: 5px;"></pre>
+    
+    <h2>Test Field Population:</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <!-- Data Identitas -->
+        <div>
+            <h3>Step 1: Data Identitas</h3>
+            <input type="text" id="nrp" placeholder="NRP"><br><br>
+            <input type="text" id="nama" placeholder="Nama"><br><br>
+            <input type="date" id="tanggal_lahir"><br><br>
+            <select id="jenis_kelamin">
+                <option value="">Pilih Jenis Kelamin</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+            </select><br><br>
+        </div>
+        
+        <!-- Data Kepegawaian -->
+        <div>
+            <h3>Step 2: Data Kepegawaian</h3>
+            <input type="text" id="pangkat" placeholder="Pangkat"><br><br>
+            <input type="text" id="korp" placeholder="Korp"><br><br>
+            <select id="matra">
+                <option value="">Pilih Matra</option>
+                <option value="TNI AD">TNI AD</option>
+                <option value="TNI AU">TNI AU</option>
+                <option value="TNI AL">TNI AL</option>
+                <option value="POLRI">POLRI</option>
+            </select><br><br>
+            <input type="text" id="satker" placeholder="Satker"><br><br>
+        </div>
+        
+        <!-- Data Pribadi -->
+        <div>
+            <h3>Step 4: Data Pribadi</h3>
+            <select id="pendidikan_umum">
+                <option value="">Pilih Pendidikan</option>
+                <option value="SMA">SMA</option>
+                <option value="S1">S1</option>
+                <option value="S2">S2</option>
+            </select><br><br>
+            <input type="text" id="jurusan" placeholder="Jurusan"><br><br>
+            <select id="status_kawin">
+                <option value="">Pilih Status Kawin</option>
+                <option value="K-0">Kawin 0 anak</option>
+                <option value="K-1">Kawin 1 anak</option>
+                <option value="K-2">Kawin 2 anak</option>
+                <option value="TK">Tidak Kawin</option>
+            </select><br><br>
+        </div>
+        
+        <!-- Ukuran Seragam -->
+        <div>
+            <h3>Ukuran Seragam</h3>
+            <input type="text" id="uk_topi" placeholder="Ukuran Topi"><br><br>
+            <input type="text" id="uk_kemeja_pdh" placeholder="Ukuran Kemeja PDH"><br><br>
+            <input type="text" id="uk_sepatu" placeholder="Ukuran Sepatu"><br><br>
+        </div>
+    </div>
+    
+    <script>
+        // Override console.log untuk ditampilkan di halaman
+        const originalLog = console.log;
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            const logDiv = document.getElementById('logContent');
+            logDiv.innerHTML += args.join(' ') + '<br>';
+        };
+        
+        // Test API call dan populate form
+        async function testFormPopulation() {
+            try {
+                // Simulate login sebagai budisantoso
+                const response = await fetch('/api/user/get-user-profile.php', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+                
+                const data = await response.json();
+                document.getElementById('apiData').textContent = JSON.stringify(data, null, 2);
+                
+                if (data.success && data.data && data.data.profile) {
+                    console.log('✅ Data ditemukan, melakukan populate form...');
+                    populateForm(data.data.profile);
+                } else {
+                    console.log('❌ Tidak ada data atau error:', data.message);
+                }
+                
+            } catch (error) {
+                console.log('❌ Error:', error.message);
+            }
+        }
+        
+        // Function populate form (sama seperti di profile.php)
+        function populateForm(profile) {
+            console.log('Populating form with profile data:', profile);
+            
+            // Handle status kawin mapping
+            const statusKawinMapping = {
+                'Menikah': 'K-1',
+                'Belum Menikah': 'TK',
+                'Tidak Kawin': 'TK',
+                'Cerai': 'JANDA/DUDA-0'
+            };
+            
+            Object.keys(profile).forEach(key => {
+                const element = document.getElementById(key);
+                if (element && profile[key] !== null && profile[key] !== '') {
+                    if (key === 'status_kawin') {
+                        const mappedValue = statusKawinMapping[profile[key]] || profile[key];
+                        console.log(`✅ Mapping status_kawin: ${profile[key]} -> ${mappedValue}`);
+                        element.value = mappedValue;
+                    } else {
+                        console.log(`✅ Setting ${key} = ${profile[key]}`);
+                        element.value = profile[key];
+                    }
+                } else if (!element) {
+                    console.log(`⚠️ Element not found for key: ${key}`);
+                } else {
+                    console.log(`⚠️ Empty value for ${key}: ${profile[key]}`);
+                }
+            });
+            
+            console.log('✅ Form population completed');
+        }
+        
+        // Auto run test saat halaman dimuat
+        window.onload = testFormPopulation;
+    </script>
+</body>
+</html>

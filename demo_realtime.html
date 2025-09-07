@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Real-Time Communication - Admin ↔ User</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f8f9fa;
+        }
+
+        .admin-panel .panel-header {
+            color: #dc3545;
+        }
+
+        .user-panel .panel-header {
+            color: #28a745;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #218838);
+        }
+
+        .data-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status.approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .timeline {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .timeline-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .step-1 { background: #17a2b8; }
+        .step-2 { background: #dc3545; }
+        .step-3 { background: #28a745; }
+        .step-4 { background: #ffc107; color: #000; }
+        .step-5 { background: #6f42c1; }
+
+        .log {
+            max-height: 200px;
+            overflow-y: auto;
+            background: #000;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-satellite-dish"></i> Demo Komunikasi Real-Time</h1>
+            <h2>Admin ↔ User Data Approval System</h2>
+        </div>
+
+        <div class="demo-grid">
+            <!-- Admin Panel -->
+            <div class="panel admin-panel">
+                <div class="panel-header">
+                    <i class="fas fa-user-shield" style="font-size: 1.5rem;"></i>
+                    <h3>Admin Dashboard</h3>
+                </div>
+
+                <div id="adminData">
+                    <p>Loading admin data...</p>
+                </div>
+
+                <button class="btn btn-danger" onclick="simulateUpdate()">
+                    <i class="fas fa-edit"></i> Simulasi Update Data
+                </button>
+
+                <button class="btn btn-success" onclick="approveData()">
+                    <i class="fas fa-check"></i> Approve Data
+                </button>
+
+                <div class="log" id="adminLog">
+                    Admin log will appear here...
+                </div>
+            </div>
+
+            <!-- User Panel -->
+            <div class="panel user-panel">
+                <div class="panel-header">
+                    <i class="fas fa-user" style="font-size: 1.5rem;"></i>
+                    <h3>User Dashboard</h3>
+                </div>
+
+                <div id="userData">
+                    <p>Loading user data...</p>
+                </div>
+
+                <button class="btn" onclick="refreshUserData()">
+                    <i class="fas fa-sync"></i> Manual Refresh
+                </button>
+
+                <div class="log" id="userLog">
+                    User log will appear here...
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="timeline">
+            <h3 style="margin-bottom: 20px;"><i class="fas fa-clock"></i> Communication Timeline</h3>
+            
+            <div class="timeline-item">
+                <div class="timeline-icon step-1">1</div>
+                <div>
+                    <strong>User Submit Data</strong><br>
+                    User mengisi form dan submit → Status: <span class="status pending">Pending</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon step-2">2</div>
+                <div>
+                    <strong>Admin Review</strong><br>
+                    Admin melihat data pending di dashboard → Review & validate
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon step-3">3</div>
+                <div>
+                    <strong>Admin Approve</strong><br>
+                    Admin klik approve → Status: <span class="status approved">Approved</span> + timestamp
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon step-4">4</div>
+                <div>
+                    <strong>Auto-Refresh (30s)</strong><br>
+                    User page auto-refresh setiap 30 detik → API call ke get-user-profile.php
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-icon step-5">5</div>
+                <div>
+                    <strong>Real-Time Update</strong><br>
+                    Form user ter-update + notifikasi → "Data Anda telah disetujui!"
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let userData = null;
+        let adminData = null;
+
+        // Load initial data
+        async function loadData() {
+            try {
+                // Load user data (budisantoso)
+                const userResponse = await fetch('api/user/get-user-profile.php', {
+                    headers: {
+                        'X-User-ID': '15' // Simulate budisantoso login
+                    }
+                });
+                
+                // Load admin pending data
+                const adminResponse = await fetch('api/admin/get-pending-personnel.php');
+                
+                updateDisplay();
+                logMessage('adminLog', '✅ Admin dashboard loaded');
+                logMessage('userLog', '✅ User profile loaded');
+                
+            } catch (error) {
+                console.error('Error loading data:', error);
+                logMessage('adminLog', '❌ Error loading admin data');
+                logMessage('userLog', '❌ Error loading user data');
+            }
+        }
+
+        function updateDisplay() {
+            // Update admin panel
+            document.getElementById('adminData').innerHTML = `
+                <div class="data-display">
+Current Status: Monitoring for pending data...
+Last Check: ${new Date().toLocaleTimeString()}
+
+Pending Personnel: 
+- User: budisantoso
+- Status: ${adminData ? adminData.status : 'N/A'}
+- Last Update: ${adminData ? adminData.updated_at : 'N/A'}
+                </div>
+            `;
+
+            // Update user panel
+            document.getElementById('userData').innerHTML = `
+                <div class="data-display">
+Profile Status: ${userData ? userData.status_data : 'Loading...'}
+Last Update: ${userData ? userData.updated_at : 'N/A'}
+
+Form Fields:
+- Nama: ${userData ? userData.nama : 'Loading...'}
+- Pangkat: ${userData ? userData.pangkat : 'Loading...'}
+- Jabatan: ${userData ? userData.jabatan_setneg : 'Loading...'}
+                </div>
+            `;
+        }
+
+        function logMessage(elementId, message) {
+            const log = document.getElementById(elementId);
+            const time = new Date().toLocaleTimeString();
+            log.innerHTML += `[${time}] ${message}\n`;
+            log.scrollTop = log.scrollHeight;
+        }
+
+        async function simulateUpdate() {
+            logMessage('adminLog', '🔄 Simulating data update...');
+            
+            try {
+                const response = await fetch('simulate_update.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({user_id: 15, action: 'update'})
+                });
+                
+                logMessage('adminLog', '✅ Data updated to pending status');
+                logMessage('userLog', '📝 Data submitted for approval');
+                updateDisplay();
+                
+            } catch (error) {
+                logMessage('adminLog', '❌ Error updating data');
+            }
+        }
+
+        async function approveData() {
+            logMessage('adminLog', '✅ Approving data...');
+            
+            try {
+                const response = await fetch('simulate_approve.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({user_id: 15, action: 'approve'})
+                });
+                
+                logMessage('adminLog', '✅ Data approved successfully');
+                logMessage('userLog', '🎉 Data approved! Form will update in 30 seconds...');
+                
+                // Simulate user receiving update after 3 seconds (for demo)
+                setTimeout(() => {
+                    logMessage('userLog', '🔄 Auto-refresh triggered');
+                    logMessage('userLog', '📱 Form updated with approved data');
+                    logMessage('userLog', '🔔 Notification: "Data Anda telah disetujui!"');
+                    updateDisplay();
+                }, 3000);
+                
+            } catch (error) {
+                logMessage('adminLog', '❌ Error approving data');
+            }
+        }
+
+        function refreshUserData() {
+            logMessage('userLog', '🔄 Manual refresh triggered');
+            logMessage('userLog', '📡 Fetching latest approved data...');
+            
+            setTimeout(() => {
+                logMessage('userLog', '✅ Data refreshed');
+                updateDisplay();
+            }, 1000);
+        }
+
+        // Auto-refresh simulation (every 30 seconds)
+        setInterval(() => {
+            logMessage('userLog', '⏰ Auto-refresh (30s interval)');
+            loadData();
+        }, 30000);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            logMessage('adminLog', '🚀 Admin dashboard initialized');
+            logMessage('userLog', '🚀 User dashboard initialized');
+            logMessage('userLog', '⏰ Auto-refresh enabled (30s interval)');
+        });
+    </script>
+</body>
+</html>

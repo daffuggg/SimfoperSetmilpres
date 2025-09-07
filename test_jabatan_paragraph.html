@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Jabatan Setneg Paragraph Styling</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            padding: 20px;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .test-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid rgba(30, 60, 114, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 0.9rem;
+            flex: 0 0 150px;
+        }
+
+        .info-value {
+            font-weight: 500;
+            color: #2c3e50;
+            font-size: 0.95rem;
+            text-align: right;
+        }
+
+        /* Special styling for jabatan setneg paragraph */
+        .info-value.jabatan-setneg {
+            text-align: justify;
+            text-justify: inter-word;
+            line-height: 1.7;
+            max-width: 400px;
+            word-wrap: break-word;
+            hyphens: auto;
+            margin-left: auto;
+            padding: 8px 0;
+        }
+
+        .comparison {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .comparison h3 {
+            margin-bottom: 10px;
+            color: #1e3c72;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Test Jabatan Setneg Paragraph Styling</h1>
+        
+        <div class="comparison">
+            <h3>1. Before (Regular right-aligned text):</h3>
+            <div class="info-item">
+                <span class="info-label">Jabatan Setneg:</span>
+                <span class="info-value">Kepala Subbagian Rekomendasi, Bagian Dukungan Pembinaan Pelayanan Personil TNI POLRI, Biro Personil TNI POLRI, Sekretariat Militer Presiden</span>
+            </div>
+        </div>
+
+        <div class="comparison">
+            <h3>2. After (Justified paragraph style):</h3>
+            <div class="info-item">
+                <span class="info-label">Jabatan Setneg:</span>
+                <span class="info-value jabatan-setneg">Kepala Subbagian Rekomendasi, Bagian Dukungan Pembinaan Pelayanan Personil TNI POLRI, Biro Personil TNI POLRI, Sekretariat Militer Presiden</span>
+            </div>
+        </div>
+
+        <div class="comparison">
+            <h3>3. Other fields (unchanged):</h3>
+            <div class="info-item">
+                <span class="info-label">Nama:</span>
+                <span class="info-value">Letkol Budi Santoso</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">NRP:</span>
+                <span class="info-value">456789123</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Pangkat:</span>
+                <span class="info-value">Letkol</span>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; padding: 15px; background: #e8f5e8; border-radius: 8px; border-left: 4px solid #28a745;">
+            <h4 style="color: #155724; margin-bottom: 10px;">✅ Changes Made:</h4>
+            <ul style="color: #155724; margin-left: 20px;">
+                <li>Added <code>.jabatan-setneg</code> CSS class with justify text alignment</li>
+                <li>Set line-height to 1.7 for better readability</li>
+                <li>Added word-wrap and hyphenation for long text</li>
+                <li>Applied max-width constraint for proper paragraph width</li>
+                <li>Changed input to textarea in profile.php for better editing</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
