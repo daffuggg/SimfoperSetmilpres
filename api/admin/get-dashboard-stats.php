@@ -20,14 +20,10 @@ try {
     // Get comprehensive statistics
     $stats = [];
     
-    // Personnel statistics
+    // Personnel statistics - Total personel (termasuk aktif dan nonaktif)
     $stmt = $pdo->query("
         SELECT 
             COUNT(*) as total_personnel,
-            SUM(CASE WHEN matra = 'TNI AD' THEN 1 ELSE 0 END) as total_tni_ad,
-            SUM(CASE WHEN matra = 'TNI AU' THEN 1 ELSE 0 END) as total_tni_au,
-            SUM(CASE WHEN matra = 'TNI AL' THEN 1 ELSE 0 END) as total_tni_al,
-            SUM(CASE WHEN matra = 'POLRI' THEN 1 ELSE 0 END) as total_polri,
             SUM(CASE WHEN status_kepegawaian = 'Aktif' THEN 1 ELSE 0 END) as total_active,
             SUM(CASE WHEN status_kepegawaian = 'Nonaktif' THEN 1 ELSE 0 END) as total_inactive,
             SUM(CASE WHEN status_data = 'approved' THEN 1 ELSE 0 END) as total_approved,
@@ -35,10 +31,30 @@ try {
             SUM(CASE WHEN status_data = 'rejected' THEN 1 ELSE 0 END) as total_rejected
         FROM personnel
     ");
+    $stats['personnel_all'] = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    // Personnel statistics - Hanya yang aktif untuk distribusi matra
+    $stmt = $pdo->query("
+        SELECT 
+            COUNT(*) as total_personnel,
+            SUM(CASE WHEN matra = 'TNI AD' THEN 1 ELSE 0 END) as total_tni_ad,
+            SUM(CASE WHEN matra = 'TNI AU' THEN 1 ELSE 0 END) as total_tni_au,
+            SUM(CASE WHEN matra = 'TNI AL' THEN 1 ELSE 0 END) as total_tni_al,
+            SUM(CASE WHEN matra = 'POLRI' THEN 1 ELSE 0 END) as total_polri
+        FROM personnel
+        WHERE status_kepegawaian = 'Aktif' AND status_data = 'approved'
+    ");
     $stats['personnel'] = $stmt->fetch(PDO::FETCH_ASSOC);
     $stats['personnel']['total_tni'] = $stats['personnel']['total_tni_ad'] + 
                                       $stats['personnel']['total_tni_au'] + 
                                       $stats['personnel']['total_tni_al'];
+    
+    // Tambahkan informasi status kepegawaian dari all ke personnel untuk backward compatibility
+    $stats['personnel']['total_active'] = $stats['personnel_all']['total_active'];
+    $stats['personnel']['total_inactive'] = $stats['personnel_all']['total_inactive'];
+    $stats['personnel']['total_approved'] = $stats['personnel_all']['total_approved'];
+    $stats['personnel']['total_pending'] = $stats['personnel_all']['total_pending'];
+    $stats['personnel']['total_rejected'] = $stats['personnel_all']['total_rejected'];
     
     // User statistics
     $stmt = $pdo->query("

@@ -147,6 +147,9 @@ try {
             'status_kepegawaian' => ['Aktif', 'Nonaktif'],
             'pendidikan_umum' => [
                 'SD', 'SMP', 'SMA/SMK', 'D1', 'D2', 'D3', 'S1', 'S2', 'S3'
+            ],
+            'agama' => [
+                'Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Konghucu', 'Lainnya'
             ]
         ]
     ]);

@@ -63,11 +63,36 @@ try {
         $params[] = $_GET['status_kepegawaian'];
     }
     
+    // Search by agama
+    if (!empty($_GET['agama'])) {
+        $conditions[] = "p.agama = ?";
+        $params[] = $_GET['agama'];
+    }
+    
+    // Search by email
+    if (!empty($_GET['email'])) {
+        $conditions[] = "p.email LIKE ?";
+        $params[] = '%' . $_GET['email'] . '%';
+    }
+    
+    // Search by no_telp
+    if (!empty($_GET['no_telp'])) {
+        $conditions[] = "p.no_telp LIKE ?";
+        $params[] = '%' . $_GET['no_telp'] . '%';
+    }
+    
+    // Search by alamat
+    if (!empty($_GET['alamat'])) {
+        $conditions[] = "p.alamat LIKE ?";
+        $params[] = '%' . $_GET['alamat'] . '%';
+    }
+    
     // Base query - only show approved personnel
     $query = "SELECT p.id, p.nrp, p.nama, p.pangkat, p.korp, p.matra, p.satker, 
                      p.jabatan_setneg, p.jabatan_satuan, p.status_kepegawaian, 
                      p.tanggal_lahir, p.umur, p.jenis_kelamin, p.pendidikan_umum,
                      p.foto, p.status_data, p.created_at, p.updated_at,
+                     p.agama, p.alamat, p.no_telp, p.email, 
                      CASE WHEN p.status_kepegawaian = 'Aktif' THEN 1 ELSE 0 END as status_aktif
               FROM personnel p 
               WHERE p.status_data = 'approved'";

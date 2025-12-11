@@ -24,6 +24,22 @@ try {
     if (!$input) {
         sendResponse(false, null, 'Invalid JSON data', 400);
     }
+    
+    // Debug - log received matra value
+    error_log("Received matra value: " . ($input['matra'] ?? 'not set'));
+    
+    // Pastikan format matra konsisten - konversi dari underscore ke spasi jika diperlukan
+    if (isset($input['matra'])) {
+        // Jika format masih menggunakan underscore, ubah ke format dengan spasi
+        $input['matra'] = str_replace('_', ' ', $input['matra']);
+        error_log("Normalized matra value: " . $input['matra']);
+        
+        // Validasi apakah nilai matra valid
+        $validMatras = ['TNI AD', 'TNI AU', 'TNI AL', 'POLRI'];
+        if (!in_array($input['matra'], $validMatras)) {
+            error_log("Invalid matra value detected: " . $input['matra']);
+        }
+    }
 
     // Start transaction
     $pdo->beginTransaction();
@@ -43,12 +59,12 @@ try {
                 user_id, nrp, nama, pangkat, korp, sumber_masuk_tni, 
                 tmt_masuk_tni, jabatan_setneg, jabatan_satuan, matra,
                 tmt_kep_tni, nomor_kep_tni, tmt_kep_men, nomor_kep_men,
-                tanggal_lahir, jenis_kelamin, satker, riil_tempat_dinas,
-                pendidikan_umum, jurusan, status_kawin, uk_topi, uk_kemeja_pdh,
-                uk_celana_pdh, uk_kaos_olahraga, uk_pdl, uk_kaos_pdl, 
+                tanggal_lahir, tempat_lahir, jenis_kelamin, satker, riil_tempat_dinas,
+                pendidikan_umum, jurusan, status_kawin, agama, alamat, no_telp, email,
+                uk_topi, uk_kemeja_pdh, uk_celana_pdh, uk_kaos_olahraga, uk_pdl, uk_kaos_pdl, 
                 uk_sepatu, status_kepegawaian, status_data
             ) VALUES (
-                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 
+                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
                 ?, ?, ?, ?, ?, ?, ?, ?, 'pending'
             )
         ");
@@ -63,18 +79,23 @@ try {
             $input['tmt_masuk_tni'] ?? null,
             $input['jabatan_setneg'] ?? null,
             $input['jabatan_satuan'] ?? null,
-            $input['matra'] ?? null,
+            $input['matra'] ?? null, // Nilai matra harus dalam format 'TNI AD', 'TNI AU', 'TNI AL', atau 'POLRI'
             $input['tmt_kep_tni'] ?? null,
             $input['nomor_kep_tni'] ?? null,
             $input['tmt_kep_men'] ?? null,
             $input['nomor_kep_men'] ?? null,
             $input['tanggal_lahir'] ?? null,
+            $input['tempat_lahir'] ?? null,
             $input['jenis_kelamin'] ?? null,
             $input['satker'] ?? null,
             $input['riil_tempat_dinas'] ?? null,
             $input['pendidikan_umum'] ?? null,
             $input['jurusan'] ?? null,
             $input['status_kawin'] ?? null,
+            $input['agama'] ?? null,
+            $input['alamat'] ?? null,
+            $input['no_telp'] ?? null,
+            $input['email'] ?? null,
             $input['uk_topi'] ?? null,
             $input['uk_kemeja_pdh'] ?? null,
             $input['uk_celana_pdh'] ?? null,
@@ -103,8 +124,9 @@ try {
         $updatableFields = [
             'nrp', 'nama', 'pangkat', 'korp', 'sumber_masuk_tni', 'tmt_masuk_tni',
             'jabatan_setneg', 'jabatan_satuan', 'matra', 'tmt_kep_tni', 'nomor_kep_tni',
-            'tmt_kep_men', 'nomor_kep_men', 'tanggal_lahir', 'jenis_kelamin', 'satker',
+            'tmt_kep_men', 'nomor_kep_men', 'tanggal_lahir', 'tempat_lahir', 'jenis_kelamin', 'satker',
             'riil_tempat_dinas', 'pendidikan_umum', 'jurusan', 'status_kawin',
+            'agama', 'alamat', 'no_telp', 'email',
             'uk_topi', 'uk_kemeja_pdh', 'uk_celana_pdh', 'uk_kaos_olahraga', 
             'uk_pdl', 'uk_kaos_pdl', 'uk_sepatu', 'status_kepegawaian'
         ];

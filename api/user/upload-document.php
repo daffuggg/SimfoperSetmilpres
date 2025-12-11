@@ -4,19 +4,8 @@
 
 session_start();
 require_once '../../config/database.php';
+require_once '../../config/functions.php';
 require_once '../../includes/auth.php';
-
-// Helper function untuk send JSON response
-function sendResponse($success, $data = null, $message = '', $httpCode = 200) {
-    http_response_code($httpCode);
-    header('Content-Type: application/json');
-    echo json_encode([
-        'success' => $success,
-        'data' => $data,
-        'message' => $message
-    ]);
-    exit;
-}
 
 // Helper function untuk check user session
 function checkUserSession() {

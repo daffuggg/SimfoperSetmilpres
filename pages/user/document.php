@@ -31,11 +31,11 @@ if (!isLoggedIn() || $_SESSION['role'] !== 'user') {
 
         /* Enhanced Professional Header - Same as Admin */
         .header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, #A90000 0%, #800000 100%);
             color: white;
             padding: 0;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-            border-bottom: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5);
             position: relative;
             overflow: hidden;
         }
@@ -74,10 +74,15 @@ if (!isLoggedIn() || $_SESSION['role'] !== 'user') {
             width: 60px;
             height: 60px;
             background: white;
-            padding: 8px;
+            padding: 0;
             border-radius: 50%;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            transition: transform 0.3s ease;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #D4AF37;
         }
 
         .logo:hover {
@@ -92,7 +97,7 @@ if (!isLoggedIn() || $_SESSION['role'] !== 'user') {
 
         .logo i {
             font-size: 26px;
-            color: #1e3c72;
+            color: #A90000;
         }
 
         .system-info {
@@ -139,6 +144,8 @@ if (!isLoggedIn() || $_SESSION['role'] !== 'user') {
             background: rgba(255,255,255,0.15);
             padding: 8px 16px;
             border-radius: 25px;
+            -webkit-backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255,255,255,0.2);
             transition: all 0.3s ease;
@@ -371,8 +378,8 @@ if (!isLoggedIn() || $_SESSION['role'] !== 'user') {
 
         .document-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.15);
-            border-color: rgba(255, 215, 0, 0.3);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.3);
         }
 
         .document-header {
@@ -391,7 +398,7 @@ if (!isLoggedIn() || $_SESSION['role'] !== 'user') {
         .document-icon {
             width: 50px;
             height: 50px;
-            background: linear-gradient(135deg, #ffd700, #ffc107);
+            background: linear-gradient(135deg, #D4AF37, #F9E076);
             border-radius: 12px;
             display: flex;
             align-items: center;
@@ -486,13 +493,13 @@ if (!isLoggedIn() || $_SESSION['role'] !== 'user') {
         }
 
         .upload-area:hover {
-            border-color: #ffd700;
-            background: rgba(255, 215, 0, 0.05);
+            border-color: #D4AF37;
+            background: rgba(212, 175, 55, 0.05);
         }
 
         .upload-area.dragover {
-            border-color: #ffd700;
-            background: rgba(255, 215, 0, 0.1);
+            border-color: #D4AF37;
+            background: rgba(212, 175, 55, 0.1);
             transform: scale(1.02);
         }
 
@@ -545,27 +552,27 @@ if (!isLoggedIn() || $_SESSION['role'] !== 'user') {
 
         .upload-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(255, 215, 0, 0.3);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.3);
         }
 
         .view-btn {
-            background: linear-gradient(135deg, #17a2b8, #138496);
-            color: white;
+            background: linear-gradient(135deg, #D4AF37, #C5A028);
+            color: #212121;
         }
 
         .view-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(23, 162, 184, 0.3);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.3);
         }
 
         .delete-btn {
-            background: linear-gradient(135deg, #dc3545, #c82333);
+            background: linear-gradient(135deg, #A90000, #800000);
             color: white;
         }
 
         .delete-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(220, 53, 69, 0.3);
+            box-shadow: 0 6px 15px rgba(169, 0, 0, 0.3);
         }
 
         /* Loading State */
@@ -654,7 +661,7 @@ if (!isLoggedIn() || $_SESSION['role'] !== 'user') {
         <div class="header-container">
             <div class="logo-section">
                 <div class="logo">
-                    <img src="../../assets/images/logo-tni-polri.png" 
+                    <img src="../../assets/images/logofix.jpg" 
                          alt="Logo TNI-POLRI" 
                          id="headerLogo"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1187,8 +1194,11 @@ if (!isLoggedIn() || $_SESSION['role'] !== 'user') {
         function viewDocument(type) {
             const status = documentStatus[type];
             if (status && status.file_info) {
-                const fileUrl = '../assets/uploads/' + status.file_info.file_name;
-                window.open(fileUrl, '_blank');
+                // Gunakan API viewer yang aman bukan akses langsung ke file
+                window.open(`../../api/user/simple-document-viewer.php?type=${encodeURIComponent(type)}`, '_blank');
+                console.log('Attempting to view document type:', type);
+            } else {
+                alert('Dokumen belum diupload atau belum tersedia');
             }
         }
 

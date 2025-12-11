@@ -43,11 +43,11 @@ if (empty($initials)) {
 
         /* Enhanced Professional Header - Same as Admin */
         .header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, #A90000 0%, #800000 100%);
             color: white;
             padding: 0;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-            border-bottom: 2px solid rgba(255,255,255,0.1);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5);
             position: relative;
             overflow: hidden;
         }
@@ -86,25 +86,33 @@ if (empty($initials)) {
             width: 60px;
             height: 60px;
             background: white;
-            padding: 8px;
+            padding: 0;
             border-radius: 50%;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            transition: transform 0.3s ease;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #D4AF37;
         }
 
         .logo:hover {
             transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border-color: #F9E076;
         }
 
         .logo img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
+            object-position: center;
         }
 
         .logo i {
             font-size: 26px;
-            color: #1e3c72;
+            color: #A90000;
         }
 
         .system-info {
@@ -151,6 +159,7 @@ if (empty($initials)) {
             background: rgba(255,255,255,0.08);
             padding: 12px 20px;
             border-radius: 25px;
+            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255,255,255,0.1);
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
@@ -226,7 +235,7 @@ if (empty($initials)) {
         }
 
         .action-btn {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(212, 175, 55, 0.15);
             color: white;
             border: none;
             padding: 8px 12px;
@@ -239,11 +248,11 @@ if (empty($initials)) {
             gap: 6px;
             font-size: 0.85rem;
             font-weight: 500;
-            border: 1px solid rgba(255,255,255,0.15);
+            border: 1px solid rgba(212, 175, 55, 0.3);
         }
 
         .action-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(212, 175, 55, 0.3);
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
             color: white;
@@ -251,13 +260,13 @@ if (empty($initials)) {
         }
 
         .logout-btn {
-            background: rgba(220, 53, 69, 0.8);
-            border-color: rgba(220, 53, 69, 0.3);
+            background: rgba(169, 0, 0, 0.8);
+            border-color: rgba(169, 0, 0, 0.3);
         }
 
         .logout-btn:hover {
-            background: rgba(220, 53, 69, 1);
-            border-color: rgba(220, 53, 69, 0.5);
+            background: rgba(169, 0, 0, 1);
+            border-color: rgba(169, 0, 0, 0.5);
         }
 
         /* Enhanced Responsive Design */
@@ -671,7 +680,7 @@ if (empty($initials)) {
             <!-- Left Section: Logo & System Info -->
             <div class="logo-section">
                 <div class="logo">
-                    <img src="../../assets/images/logo-tni-polri.png" 
+                    <img src="../../assets/images/logofix.jpg" 
                          alt="Logo TNI-POLRI" 
                          id="headerLogo"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">

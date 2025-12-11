@@ -30,6 +30,15 @@ try {
     $whereConditions = [];
     $params = [];
     
+    // Filter berdasarkan status_kepegawaian, defaultnya hanya ambil yang aktif
+    $showStatus = isset($_GET['show_status']) ? trim($_GET['show_status']) : 'active';
+    if ($showStatus === 'active') {
+        $whereConditions[] = "p.status_kepegawaian = 'Aktif'";
+    } elseif ($showStatus === 'inactive') {
+        $whereConditions[] = "p.status_kepegawaian = 'Nonaktif'";
+    }
+    // Jika 'all', tidak perlu filter status_kepegawaian
+    
     if (!empty($search)) {
         $whereConditions[] = "(p.nama LIKE ? OR p.nrp LIKE ? OR p.pangkat LIKE ?)";
         $params[] = "%$search%";

@@ -33,13 +33,13 @@ if (!isLoggedIn()) {
 
         /* Header Styles */
         .header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, #A90000 0%, #800000 100%);
             padding: 0;
-            box-shadow: 0 4px 20px rgba(30, 60, 114, 0.3);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5);
         }
 
         .header-container {
@@ -81,7 +81,7 @@ if (!isLoggedIn()) {
 
         .logo i {
             font-size: 26px;
-            color: #1e3c72;
+            color: #A90000;
         }
 
         .system-info {
@@ -133,6 +133,7 @@ if (!isLoggedIn()) {
             background: rgba(255,255,255,0.15);
             padding: 8px 16px;
             border-radius: 25px;
+            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255,255,255,0.2);
             transition: all 0.3s ease;
@@ -288,7 +289,7 @@ if (!isLoggedIn()) {
         .page-title {
             font-size: 2.5rem;
             font-weight: 700;
-            color: #2c3e50;
+            color: #212121;
             margin-bottom: 10px;
         }
 
@@ -337,8 +338,8 @@ if (!isLoggedIn()) {
         .form-group input:focus,
         .form-group select:focus {
             outline: none;
-            border-color: #ffd700;
-            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
         }
 
         .search-buttons {
@@ -362,13 +363,13 @@ if (!isLoggedIn()) {
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #ffd700, #ffed4e);
-            color: #2c3e50;
+            background: linear-gradient(135deg, #D4AF37, #F9E076);
+            color: #212121;
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
         }
 
         .btn-secondary {
@@ -436,9 +437,9 @@ if (!isLoggedIn()) {
         }
 
         .personnel-avatar {
-            width: 50px;
-            height: 50px;
-            background: #ffd700;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -446,6 +447,21 @@ if (!isLoggedIn()) {
             color: white;
             font-weight: bold;
             font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 3px solid #fff;
+        }
+        
+        .personnel-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+        
+        .personnel-card:hover .personnel-avatar img {
+            transform: scale(1.05);
         }
 
         .personnel-info {
@@ -524,7 +540,7 @@ if (!isLoggedIn()) {
         .matra-tni-ad { background: #27ae60; color: white; }
         .matra-tni-au { background: #3498db; color: white; }
         .matra-tni-al { background: #2980b9; color: white; }
-        .matra-polri { background: #e74c3c; color: white; }
+        .matra-polri { background: #A90000; color: white; }
 
         .no-results {
             text-align: center;
@@ -574,7 +590,7 @@ if (!isLoggedIn()) {
         <div class="header-container">
             <div class="logo-section">
                 <div class="logo">
-                    <img src="../../assets/images/logo-tni-polri.png" 
+                    <img src="../../assets/images/logofix.jpg" 
                          alt="Logo TNI-POLRI" 
                          id="headerLogo"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -761,11 +777,22 @@ if (!isLoggedIn()) {
 
                 resultsCount.textContent = `${personnel.length} personel ditemukan`;
                 
-                personnelGrid.innerHTML = personnel.map(person => `
+                personnelGrid.innerHTML = personnel.map(person => {
+                    // Generate initials for avatar fallback
+                    const name = person.nama || 'Unknown';
+                    const words = name.split(' ');
+                    const initials = words.length >= 2 
+                        ? words[0].charAt(0) + words[1].charAt(0)
+                        : name.substr(0, 2);
+                        
+                    return `
                     <div class="personnel-card">
                         <div class="personnel-header">
                             <div class="personnel-avatar">
-                                ${person.nama.charAt(0).toUpperCase()}
+                                ${person.foto ? 
+                                    `<img src="../../assets/uploads/${person.foto}" alt="${person.nama}" onerror="this.style.display='none'; this.parentElement.innerHTML='${initials.toUpperCase()}';">` :
+                                    initials.toUpperCase()
+                                }
                             </div>
                             <div class="personnel-info">
                                 <div class="personnel-name">${person.nama}</div>
@@ -803,7 +830,7 @@ if (!isLoggedIn()) {
                             </div>
                         </div>
                     </div>
-                `).join('');
+                `;}).join('');
             }
         });
     </script>

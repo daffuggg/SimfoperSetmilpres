@@ -40,13 +40,13 @@ if ($personnel_id <= 0) {
 
         /* Header Styles */
         .header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            background: linear-gradient(135deg, #A90000 0%, #800000 100%);
             padding: 0;
-            box-shadow: 0 4px 20px rgba(30, 60, 114, 0.3);
+            box-shadow: 0 4px 20px rgba(169, 0, 0, 0.3);
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.5);
         }
 
         .header-container {
@@ -69,10 +69,15 @@ if ($personnel_id <= 0) {
             width: 60px;
             height: 60px;
             background: white;
-            padding: 8px;
+            padding: 0;
             border-radius: 50%;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            transition: transform 0.3s ease;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #D4AF37;
         }
 
         .logo:hover {
@@ -87,7 +92,7 @@ if ($personnel_id <= 0) {
 
         .logo i {
             font-size: 26px;
-            color: #1e3c72;
+            color: #A90000;
         }
 
         .system-info {
@@ -145,6 +150,7 @@ if ($personnel_id <= 0) {
             background: rgba(255,255,255,0.15);
             padding: 8px 16px;
             border-radius: 25px;
+            -webkit-backdrop-filter: blur(10px);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255,255,255,0.2);
             transition: all 0.3s ease;
@@ -154,7 +160,7 @@ if ($personnel_id <= 0) {
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #A90000, #800000);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -196,8 +202,8 @@ if ($personnel_id <= 0) {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: #6c757d;
-            color: white;
+            background: linear-gradient(135deg, #D4AF37, #F9E076);
+            color: #212121;
             padding: 10px 20px;
             border-radius: 10px;
             text-decoration: none;
@@ -207,10 +213,10 @@ if ($personnel_id <= 0) {
         }
 
         .back-btn:hover {
-            background: #5a6268;
+            background: linear-gradient(135deg, #F9E076, #D4AF37);
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            color: white;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+            color: #212121;
             text-decoration: none;
         }
 
@@ -226,7 +232,7 @@ if ($personnel_id <= 0) {
             border-radius: 20px;
             padding: 30px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border: 2px solid rgba(30, 60, 114, 0.1);
+            border: 2px solid rgba(169, 0, 0, 0.1);
             height: fit-content;
             position: sticky;
             top: 100px;
@@ -240,10 +246,10 @@ if ($personnel_id <= 0) {
         }
 
         .profile-photo {
-            width: 120px;
-            height: 120px;
+            width: 140px;
+            height: 140px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #A90000, #800000);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -252,6 +258,8 @@ if ($personnel_id <= 0) {
             font-size: 2.5rem;
             margin: 0 auto 20px;
             box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border: 4px solid #ffffff;
+            overflow: hidden;
         }
 
         .profile-photo img {
@@ -259,6 +267,11 @@ if ($personnel_id <= 0) {
             height: 100%;
             object-fit: cover;
             border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-photo:hover img {
+            transform: scale(1.05);
         }
 
         .profile-name {
@@ -370,7 +383,7 @@ if ($personnel_id <= 0) {
         .document-icon {
             width: 45px;
             height: 45px;
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            background: linear-gradient(135deg, #D4AF37, #F9E076);
             border-radius: 10px;
             display: flex;
             align-items: center;
@@ -395,33 +408,33 @@ if ($personnel_id <= 0) {
         }
 
         .status-uploaded {
-            background: #d1f2eb;
-            color: #0f6848;
+            background: rgba(212, 175, 55, 0.2);
+            color: #8B7400;
         }
 
         .status-pending {
-            background: #fef9e7;
-            color: #8c6d1f;
+            background: rgba(249, 224, 118, 0.3);
+            color: #8B7400;
         }
         
         .status-approved {
-            background: #d1f2eb;
-            color: #0f6848;
+            background: rgba(212, 175, 55, 0.2);
+            color: #8B7400;
         }
         
         .status-rejected {
-            background: #f8d7da;
-            color: #721c24;
+            background: rgba(169, 0, 0, 0.2);
+            color: #800000;
         }
         
         .status-aktif {
-            background: #d1f2eb;
-            color: #0f6848;
+            background: rgba(212, 175, 55, 0.2);
+            color: #8B7400;
         }
         
         .status-nonaktif {
-            background: #f8d7da;
-            color: #721c24;
+            background: rgba(169, 0, 0, 0.2);
+            color: #800000;
         }
 
         .document-details {
@@ -449,8 +462,8 @@ if ($personnel_id <= 0) {
 
         .view-document-btn {
             width: 100%;
-            background: linear-gradient(135deg, #28a745, #20c997);
-            color: white;
+            background: linear-gradient(135deg, #D4AF37, #F9E076);
+            color: #212121;
             border: none;
             padding: 10px 15px;
             border-radius: 8px;
@@ -462,11 +475,12 @@ if ($personnel_id <= 0) {
 
         .view-document-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(40,167,69,0.3);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
         }
 
         .view-document-btn:disabled {
-            background: #6c757d;
+            background: #212121;
+            color: rgba(255,255,255,0.7);
             cursor: not-allowed;
             transform: none;
             box-shadow: none;
@@ -483,8 +497,8 @@ if ($personnel_id <= 0) {
         .error {
             text-align: center;
             padding: 40px;
-            color: #dc3545;
-            background: #f8d7da;
+            color: #800000;
+            background: rgba(169, 0, 0, 0.1);
             border-radius: 10px;
         }
 
@@ -631,7 +645,26 @@ if ($personnel_id <= 0) {
             }
         }
 
+        // Helper function to validate and format dates
+        function formatValidDate(dateStr) {
+            if (!dateStr || dateStr === '0000-00-00' || dateStr === '00-00-00' || dateStr === '-') {
+                return '-';
+            }
+            return dateStr;
+        }
+        
         function displayPersonnelProfile(personnel) {
+            // Preprocessing - sanitize TMT dates to ensure proper display
+            if (personnel.tmt_masuk_tni === '0000-00-00' || personnel.tmt_masuk_tni === '00-00-00') {
+                personnel.tmt_masuk_tni_formatted = '-';
+            }
+            if (personnel.tmt_kep_tni === '0000-00-00' || personnel.tmt_kep_tni === '00-00-00') {
+                personnel.tmt_kep_tni_formatted = '-';
+            }
+            if (personnel.tmt_kep_men === '0000-00-00' || personnel.tmt_kep_men === '00-00-00') {
+                personnel.tmt_kep_men_formatted = '-';
+            }
+            
             const name = personnel.nama || 'Unknown';
             const words = name.split(' ');
             const initials = words.length >= 2 
@@ -642,7 +675,7 @@ if ($personnel_id <= 0) {
                 <div class="profile-header">
                     <div class="profile-photo">
                         ${personnel.foto ? 
-                            `<img src="../../assets/uploads/photos/${personnel.foto}" alt="${personnel.nama}" onerror="this.style.display='none'; this.parentElement.innerHTML='${initials.toUpperCase()}';">` :
+                            `<img src="../../assets/uploads/${personnel.foto}" alt="${personnel.nama}" onerror="this.style.display='none'; this.parentElement.innerHTML='${initials.toUpperCase()}';">` :
                             initials.toUpperCase()
                         }
                     </div>
@@ -702,7 +735,7 @@ if ($personnel_id <= 0) {
                 <div class="profile-info">
                     <div class="info-item">
                         <span class="info-label">Tempat Lahir:</span>
-                        <span class="info-value">-</span>
+                        <span class="info-value">${personnel.tempat_lahir || '-'}</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Tanggal Lahir:</span>
@@ -718,23 +751,23 @@ if ($personnel_id <= 0) {
                     </div>
                     <div class="info-item">
                         <span class="info-label">Agama:</span>
-                        <span class="info-value">-</span>
+                        <span class="info-value">${personnel.agama || '-'}</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Status Kawin:</span>
-                        <span class="info-value">${personnel.status_kawin || 'K-1'}</span>
+                        <span class="info-value">${personnel.status_kawin || '-'}</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Alamat:</span>
-                        <span class="info-value">-</span>
+                        <span class="info-value">${personnel.alamat || '-'}</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">No. Telepon:</span>
-                        <span class="info-value">-</span>
+                        <span class="info-value">${personnel.no_telp || '-'}</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Email:</span>
-                        <span class="info-value">-</span>
+                        <span class="info-value">${personnel.email || '-'}</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Pendidikan Umum:</span>
@@ -750,11 +783,11 @@ if ($personnel_id <= 0) {
                     </div>
                     <div class="info-item">
                         <span class="info-label">TMT Masuk TNI:</span>
-                        <span class="info-value">${personnel.tmt_masuk_tni_formatted || '-'}</span>
+                        <span class="info-value">${formatValidDate(personnel.tmt_masuk_tni_formatted)}</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">TMT Kep TNI:</span>
-                        <span class="info-value">${personnel.tmt_kep_tni_formatted || '-'}</span>
+                        <span class="info-value">${formatValidDate(personnel.tmt_kep_tni_formatted)}</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Nomor Kep TNI:</span>
@@ -762,7 +795,7 @@ if ($personnel_id <= 0) {
                     </div>
                     <div class="info-item">
                         <span class="info-label">TMT Kep Men:</span>
-                        <span class="info-value">${personnel.tmt_kep_men_formatted || '-'}</span>
+                        <span class="info-value">${formatValidDate(personnel.tmt_kep_men_formatted)}</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Nomor Kep Men:</span>
@@ -821,11 +854,14 @@ if ($personnel_id <= 0) {
 
         async function loadDocuments() {
             try {
-                const response = await fetch(`../../api/user/get-user-info.php?personnel_id=${personnelId}`);
+                // Use the correct admin API to get personnel details including documents
+                const response = await fetch(`../../api/admin/get-personnel-detail.php?id=${personnelId}`);
                 const data = await response.json();
                 
-                if (data.success && data.data.documents) {
-                    displayDocuments(data.data.documents);
+                console.log('Document data received:', data);
+                
+                if (data.success && data.documents && data.documents.length > 0) {
+                    displayDocuments(data.documents);
                 } else {
                     document.getElementById('documentsSection').innerHTML = `
                         <div class="error">Tidak ada dokumen ditemukan</div>
@@ -834,7 +870,7 @@ if ($personnel_id <= 0) {
             } catch (error) {
                 console.error('Error loading documents:', error);
                 document.getElementById('documentsSection').innerHTML = `
-                    <div class="error">Terjadi kesalahan saat memuat dokumen</div>
+                    <div class="error">Terjadi kesalahan saat memuat dokumen: ${error.message}</div>
                 `;
             }
         }
@@ -874,7 +910,7 @@ if ($personnel_id <= 0) {
                                         <span class="detail-value-doc">${formatDate(doc.upload_date)}</span>
                                     </div>
                                 </div>
-                                <button class="view-document-btn" onclick="viewDocument('${doc.file_path}')">
+                                <button class="view-document-btn" onclick="viewDocument(${doc.id ? '\'id=' + doc.id + '\'' : '\'' + doc.file_path + '\''})">
                                     <i class="fas fa-eye"></i> Lihat Dokumen
                                 </button>
                             ` : `
@@ -949,7 +985,20 @@ if ($personnel_id <= 0) {
         }
 
         function viewDocument(filePath) {
-            window.open(`../../${filePath}`, '_blank');
+            // Fix path handling using our secure API endpoint
+            // First check if we have document ID
+            const documentId = filePath.match(/\bid=(\d+)/);
+            
+            if (documentId && documentId[1]) {
+                // We have a document ID, use that (more secure)
+                window.open(`../../api/admin/simple-document-viewer.php?id=${documentId[1]}`, '_blank');
+            } else {
+                // Fallback to path-based method for backward compatibility
+                window.open(`../../api/admin/simple-document-viewer.php?path=${encodeURIComponent(filePath)}`, '_blank');
+            }
+            
+            // Log access attempt for debugging
+            console.log('Attempting to view document: ', filePath);
         }
 
         function showError(message) {

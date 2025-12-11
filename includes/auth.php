@@ -46,6 +46,26 @@ function isAdmin() {
 }
 
 /**
+ * Verify admin access and send error response if not admin
+ * @return void
+ */
+function verifyAdminAccess() {
+    if (session_status() == PHP_SESSION_NONE) {
+        session_start();
+    }
+    
+    if (!isLoggedIn() || !isAdmin()) {
+        header('Content-Type: application/json');
+        http_response_code(403);
+        echo json_encode([
+            'success' => false,
+            'message' => 'Unauthorized access. Admin privileges required.'
+        ]);
+        exit;
+    }
+}
+
+/**
  * Check if user is regular user
  * @return bool
  */

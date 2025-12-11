@@ -26,7 +26,8 @@ try {
             'history' => [],
             'pending_count' => 0,
             'approved_count' => 0,
-            'rejected_count' => 0
+            'rejected_count' => 0,
+            'rejected_data' => []
         ], 'No personnel data found');
     }
     
@@ -49,13 +50,28 @@ try {
     $history = $stmt->fetchAll();
 
     // Get status counts
+    // Untuk rejected, hanya hitung yang belum diperbaiki (belum ada update yang disetujui setelahnya)
     $stmt = $pdo->prepare("
         SELECT 
-            status,
+            uh.status,
             COUNT(*) as count
-        FROM update_history 
-        WHERE personnel_id = ?
-        GROUP BY status
+        FROM update_history uh
+        WHERE uh.personnel_id = ?
+            AND (
+                uh.status != 'rejected' 
+                OR (
+                    uh.status = 'rejected' 
+                    AND NOT EXISTS (
+                        -- Check if there is a newer approved update for the same field
+                        SELECT 1 FROM update_history newer 
+                        WHERE newer.personnel_id = uh.personnel_id
+                        AND newer.field_name = uh.field_name
+                        AND newer.status = 'approved'
+                        AND newer.created_at > uh.created_at
+                    )
+                )
+            )
+        GROUP BY uh.status
     ");
     $stmt->execute([$personnelId]);
     $statusCounts = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
@@ -133,9 +149,48 @@ try {
         ];
     }, $recentActivity);
 
+    // Get recent rejections with admin comments that haven't been fixed yet
+    $stmt = $pdo->prepare("
+        SELECT 
+            uh.*,
+            ua.full_name as admin_name
+        FROM update_history uh
+        LEFT JOIN users ua ON uh.processed_by = ua.id
+        WHERE uh.personnel_id = ? 
+            AND uh.status = 'rejected' 
+            AND uh.admin_comment IS NOT NULL
+            AND NOT EXISTS (
+                -- Check if there is a newer approved update for the same field
+                SELECT 1 FROM update_history newer 
+                WHERE newer.personnel_id = uh.personnel_id
+                AND newer.field_name = uh.field_name
+                AND newer.status = 'approved'
+                AND newer.created_at > uh.created_at
+            )
+        ORDER BY uh.processed_at DESC
+        LIMIT 20
+    ");
+    $stmt->execute([$personnelId]);
+    $rejectedData = $stmt->fetchAll();
+    
+    $formattedRejections = array_map(function($item) use ($fieldLabels) {
+        return [
+            'id' => $item['id'],
+            'field_name' => $item['field_name'],
+            'field_label' => $fieldLabels[$item['field_name']] ?? $item['field_name'],
+            'old_value' => $item['old_value'],
+            'new_value' => $item['new_value'],
+            'admin_comment' => $item['admin_comment'],
+            'processed_at' => $item['processed_at'],
+            'admin_name' => $item['admin_name'],
+            'time_ago' => formatTimeAgo($item['processed_at'])
+        ];
+    }, $rejectedData);
+
     sendResponse(true, [
         'history' => $formattedHistory,
         'recent_activity' => $formattedActivity,
+        'rejected_data' => $formattedRejections,
         'status_counts' => [
             'pending' => $statusCounts['pending'] ?? 0,
             'approved' => $statusCounts['approved'] ?? 0,

@@ -15,8 +15,11 @@ function checkUserSession() {
 
 // Send JSON response
 function sendResponse($success, $data = null, $message = '', $httpCode = 200) {
-    header('Content-Type: application/json');
-    http_response_code($httpCode);
+    // Check if headers already sent to avoid "Headers already sent" warning
+    if (!headers_sent()) {
+        header('Content-Type: application/json');
+        http_response_code($httpCode);
+    }
     
     $response = [
         'success' => $success,

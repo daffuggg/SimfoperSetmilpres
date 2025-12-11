@@ -1,0 +1,7 @@
+{
+    "name": "tni-polri/sistem-personel",
+    "description": "Sistem Personel TNI-POLRI",
+    "require": {
+        "phpoffice/phpspreadsheet": "^5.1"
+    }
+}

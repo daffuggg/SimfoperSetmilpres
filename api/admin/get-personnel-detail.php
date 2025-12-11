@@ -36,7 +36,15 @@ try {
             u.username,
             u.full_name as user_full_name,
             approved_admin.username as approved_by_username,
-            approved_admin.full_name as approved_by_name
+            approved_admin.full_name as approved_by_name,
+            CASE WHEN p.tmt_masuk_tni = '0000-00-00' OR p.tmt_masuk_tni IS NULL THEN NULL 
+                ELSE DATE_FORMAT(p.tmt_masuk_tni, '%d-%m-%Y') END as tmt_masuk_tni_formatted,
+            CASE WHEN p.tmt_kep_tni = '0000-00-00' OR p.tmt_kep_tni IS NULL THEN NULL 
+                ELSE DATE_FORMAT(p.tmt_kep_tni, '%d-%m-%Y') END as tmt_kep_tni_formatted,
+            CASE WHEN p.tmt_kep_men = '0000-00-00' OR p.tmt_kep_men IS NULL THEN NULL 
+                ELSE DATE_FORMAT(p.tmt_kep_men, '%d-%m-%Y') END as tmt_kep_men_formatted,
+            CASE WHEN p.tanggal_lahir = '0000-00-00' OR p.tanggal_lahir IS NULL THEN NULL 
+                ELSE DATE_FORMAT(p.tanggal_lahir, '%d-%m-%Y') END as tanggal_lahir_formatted
         FROM personnel p
         LEFT JOIN users u ON p.user_id = u.id
         LEFT JOIN users approved_admin ON p.approved_by = approved_admin.id
